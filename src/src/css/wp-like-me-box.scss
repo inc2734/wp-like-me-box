@@ -62,8 +62,8 @@
 		align-items: center;
 		justify-content: center;
 		max-width: 100%;
-		min-height: 44px;
-		padding: 0.5em 0.9em;
+		min-height: 40px;
+		padding: 0.4em 0.75em;
 		border-radius: 0.25rem;
 		background-color: #124fb6;
 		color: #fff;
@@ -72,6 +72,10 @@
 		line-height: 1.4;
 		text-decoration: none;
 		overflow-wrap: anywhere;
+
+		@include core.media-min(md) {
+			padding-inline: 0.9em;
+		}
 
 		&:hover {
 			background-color: #103e87;

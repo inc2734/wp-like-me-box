@@ -23,7 +23,7 @@ msgstr "この記事が気に入ったら"
 
 #: app/view/like-me-box.php:37
 msgid "Visit our Facebook Page"
-msgstr "Facebookページを見る"
+msgstr "Facebook ページを見る"
 
 #: app/view/like-me-box.php:42
 msgid "Get the latest updates on Facebook."
