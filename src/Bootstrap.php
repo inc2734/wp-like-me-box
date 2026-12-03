@@ -29,7 +29,8 @@ class Bootstrap {
 	/**
 	 * Render shortcode.
 	 *
-	 * @param array $attributes Shortcode attributes.
+	 * @param array|string $attributes Shortcode attributes.
+	 * @return string Shortcode HTML.
 	 */
 	public function _shortcode( $attributes ) {
 		$attributes = shortcode_atts(
@@ -39,7 +40,13 @@ class Bootstrap {
 			$attributes
 		);
 
-		$this->_render( 'like-me-box', $attributes );
+		ob_start();
+		try {
+			$this->_render( 'like-me-box', $attributes );
+			return ob_get_contents();
+		} finally {
+			ob_end_clean();
+		}
 	}
 
 	/**
