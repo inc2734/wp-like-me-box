@@ -2,7 +2,7 @@
 
 .wp-like-me-box {
 	display: flex;
-	background-color: var(--_color-black);
+	background-color: var(--_color-black, #111);
 
 	&__figure {
 		flex: none;
@@ -18,15 +18,16 @@
 
 	&__body {
 		flex: 1;
+		min-width: 0;
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
 		flex-wrap: wrap;
 		text-align: center;
-		padding: var(--_padding-1);
+		padding: var(--_padding-1, 0.75rem);
 
 		@include core.media-min(md) {
-			padding: var(--_padding1);
+			padding: var(--_padding1, 1.25rem);
 		}
 
 		> * {
@@ -35,14 +36,17 @@
 	}
 
 	&__title {
-		margin: 0 0 var(--_margin-1);
-		@include core.set-font-size-level(-1);
-		color: var(--_color-white);
+		--_font-size-level: -1;
+		margin: 0 0 var(--_margin-1, 0.75rem);
+		font-size: var(--_font-size, 1rem);
+		line-height: var(--_line-height, 1.5);
+		color: var(--_color-white, #fff);
 		font-weight: bold;
 
 		@include core.media-min(md) {
-			margin: 0 0 var(--_margin1);
-			@include core.set-font-size-level(2);
+			--_font-size-level: 2;
+			margin: 0 0 var(--_margin1, 1.25rem);
+			font-size: var(--_font-size, 1.375rem);
 		}
 	}
 
@@ -52,13 +56,44 @@
 		vertical-align: top;
 	}
 
+	&__link {
+		display: inline-flex;
+		box-sizing: border-box;
+		align-items: center;
+		justify-content: center;
+		max-width: 100%;
+		min-height: 44px;
+		padding: 0.5em 0.9em;
+		border-radius: 0.25rem;
+		background-color: #124fb6;
+		color: #fff;
+		font-size: 0.875rem;
+		font-weight: bold;
+		line-height: 1.4;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+
+		&:hover {
+			background-color: #103e87;
+			color: #fff;
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #fff;
+			outline-offset: 2px;
+		}
+	}
+
 	&__lead {
-		margin: var(--_margin-1) 0 0;
-		@include core.set-font-size-level(-1);
-		color: var(--_light-color-gray);
+		--_font-size-level: -1;
+		margin: var(--_margin-1, 0.75rem) 0 0;
+		font-size: var(--_font-size, 0.875rem);
+		line-height: var(--_line-height, 1.5);
+		color: var(--_light-color-gray, #d1d1d1);
 
 		@include core.media-min(md) {
-			margin: var(--_margin1) 0 0;
+			margin: var(--_margin1, 1.25rem) 0 0;
 		}
 	}
 }

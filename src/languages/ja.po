@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: inc2734-wp-like-me-box\n"
 "Report-Msgid-Bugs-To: https://make.wordpress.org/polyglots/\n"
 "POT-Creation-Date: 2017-07-23 21:22+0900\n"
-"PO-Revision-Date: 2017-07-23 21:22+0900\n"
+"PO-Revision-Date: 2026-12-03 10:53+0900\n"
 "Last-Translator: inc2734 <inc@2inc.org>\n"
 "Language-Team: Takashi Kitajima <inc@2inc.org>\n"
 "Language: ja_JP\n"
@@ -17,14 +17,14 @@ msgstr ""
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: app/view/like-me-box.php:21
+#: app/view/like-me-box.php:32
 msgid "If you like this article,"
 msgstr "この記事が気に入ったら"
 
-#: app/view/like-me-box.php:22
-msgid "Let's press like button"
-msgstr "いいね！しよう"
+#: app/view/like-me-box.php:37
+msgid "Visit our Facebook Page"
+msgstr "Facebookページを見る"
 
-#: app/view/like-me-box.php:36
-msgid "We will deliver up-to-date information for you"
-msgstr "最新の情報をお届けします"
+#: app/view/like-me-box.php:42
+msgid "Get the latest updates on Facebook."
+msgstr "Facebookで最新情報をお届けします"

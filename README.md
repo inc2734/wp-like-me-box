@@ -20,6 +20,9 @@ new Inc2734\WP_Like_Me_Box\Bootstrap();
 [wp_like_me_box facebook_page_name="xxxxx"]
 ```
 
+The box links to the Facebook Page. If no page name is set after applying the
+page-name filter, the shortcode renders nothing.
+
 ## Filter hooks
 
 ### inc2734_wp_like_me_box_thumbnail
