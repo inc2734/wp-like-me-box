@@ -71,10 +71,20 @@ class Bootstrap {
 	 * Enqueue styles.
 	 */
 	public function _enqueue_styles() {
-		$src  = get_template_directory_uri() . '/vendor/inc2734/wp-like-me-box/src/assets/css/wp-like-me-box.css';
-		$path = get_template_directory() . '/vendor/inc2734/wp-like-me-box/src/assets/css/wp-like-me-box.css';
+		$path = __DIR__ . '/assets/css/wp-like-me-box.css';
 
-		if ( ! file_exists( $path ) ) {
+		if ( ! is_file( $path ) ) {
+			return;
+		}
+
+		/**
+		 * Filters the public URL of the library stylesheet.
+		 *
+		 * @param string $src  Detected stylesheet URL, or an empty string if unresolved.
+		 * @param string $path Absolute path of the stylesheet.
+		 */
+		$src = apply_filters( 'inc2734_wp_like_me_box_stylesheet_url', $this->_resolve_style_url( $path ), $path );
+		if ( ! is_string( $src ) || '' === $src ) {
 			return;
 		}
 
@@ -84,5 +94,47 @@ class Bootstrap {
 			array(),
 			filemtime( $path )
 		);
+	}
+
+	/**
+	 * Map the installed stylesheet to a public WordPress URL.
+	 *
+	 * @param string $path Absolute path of the stylesheet.
+	 * @return string Stylesheet URL, or an empty string if unresolved.
+	 */
+	protected function _resolve_style_url( $path ) {
+		$path = realpath( $path );
+		if ( false === $path ) {
+			return '';
+		}
+
+		// Composer may symlink the package into the theme's vendor directory.
+		$theme_asset = 'vendor/inc2734/wp-like-me-box/src/assets/css/wp-like-me-box.css';
+		if ( realpath( get_theme_file_path( $theme_asset ) ) === $path ) {
+			return get_theme_file_uri( $theme_asset );
+		}
+
+		$path  = wp_normalize_path( $path );
+		$roots = array(
+			array( get_stylesheet_directory(), get_stylesheet_directory_uri() ),
+			array( get_template_directory(), get_template_directory_uri() ),
+			array( WPMU_PLUGIN_DIR, WPMU_PLUGIN_URL ),
+			array( WP_PLUGIN_DIR, plugins_url() ),
+			array( WP_CONTENT_DIR, content_url() ),
+			array( ABSPATH, site_url() ),
+		);
+		foreach ( $roots as list( $directory, $url ) ) {
+			$directory = realpath( $directory );
+			if ( false === $directory ) {
+				continue;
+			}
+
+			$prefix = trailingslashit( wp_normalize_path( $directory ) );
+			if ( 0 === strpos( $path, $prefix ) ) {
+				return trailingslashit( $url ) . substr( $path, strlen( $prefix ) );
+			}
+		}
+
+		return '';
 	}
 }

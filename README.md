@@ -55,3 +55,9 @@ add_filter(
 	}
 );
 ```
+
+### inc2734_wp_like_me_box_stylesheet_url
+
+Override the stylesheet URL when the Composer installation does not map to a
+public WordPress directory. The filter receives the detected URL (an empty
+string if unavailable) and the absolute path to the stylesheet.
