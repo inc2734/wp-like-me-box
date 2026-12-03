@@ -16,14 +16,24 @@ class Bootstrap {
 		add_shortcode( 'wp_like_me_box', array( $this, '_shortcode' ) );
 
 		add_action( 'init', array( $this, '_init' ) );
+		add_action( 'change_locale', array( $this, '_load_textdomain' ) );
 		add_action( 'enqueue_block_assets', array( $this, '_enqueue_styles' ), 9 );
 	}
 
 	/**
-	 * Load textdomain.
+	 * Load translations for the current request.
 	 */
 	public function _init() {
-		load_textdomain( 'inc2734-wp-like-me-box', __DIR__ . '/languages/' . get_locale() . '.mo' );
+		$this->_load_textdomain( determine_locale() );
+	}
+
+	/**
+	 * Load translations for the active locale.
+	 *
+	 * @param string $locale Locale to load.
+	 */
+	public function _load_textdomain( $locale ) {
+		load_textdomain( 'inc2734-wp-like-me-box', __DIR__ . '/languages/' . $locale . '.mo', $locale );
 	}
 
 	/**
