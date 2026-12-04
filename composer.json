@@ -9,6 +9,7 @@
 		"wp-coding-standards/wpcs": "^3.1",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"phpcompatibility/phpcompatibility-wp": "*",
+		"phpunit/phpunit": "^9.6.39",
 		"yoast/phpunit-polyfills": "^2.0"
 	},
 	"authors": [
